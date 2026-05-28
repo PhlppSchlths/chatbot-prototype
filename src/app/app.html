@@ -1,0 +1,24 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-left">
+      <img src="logo.png" class="header-icon" alt="Logo" />
+      <span class="header-title">Outfit-Assistent</span>
+    </div>
+    @if (currentVariant()) {
+      <div class="header-right">
+        <span class="variant-badge" [class.badge-a]="currentVariant() === 'A'" [class.badge-b]="currentVariant() === 'B'">
+          Variante {{ currentVariant() }}
+        </span>
+        <button class="reset-btn" (click)="restart()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-3.1"/>
+          </svg>
+          Neu starten
+        </button>
+      </div>
+    }
+  </header>
+
+  <router-outlet></router-outlet>
+</div>
